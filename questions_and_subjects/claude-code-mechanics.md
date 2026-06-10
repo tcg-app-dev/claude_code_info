@@ -15,6 +15,10 @@ Raw questions and investigation topics for understanding Claude Code architectur
 - What other essential commands are there worth knowing?
 - Workflow efficiency tips for day-to-day use
 
+## 3-Tiered Context Management [ANSWERED — see raw_research_lookups/three-tier-context-architecture.md]
+- Tiers: Constitution (hot/CLAUDE.md) → Specialists (warm/skills+agents) → Knowledge Servers (cold/MCP)
+- Remaining open question: what does double-Escape actually revert — file writes, bash output, conversation state only?
+
 ## Context Construction Hierarchy
 - What information is included in each message and in what order?
 - How are different sources prioritized (CLAUDE.md, system prompt, conversation, etc.)?

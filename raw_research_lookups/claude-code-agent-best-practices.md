@@ -2,7 +2,7 @@
 title: claude code agent best practices
 date_captured: 2026-06-09
 source: general-purpose / haiku / bsearch
-status: raw
+status: synthesized
 relevant_outline_sections: [Section 1: Claude Code Basics + Demo, Section 2: Frameworks + Demo]
 ---
 

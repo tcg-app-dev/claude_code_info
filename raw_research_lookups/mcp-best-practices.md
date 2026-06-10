@@ -2,7 +2,7 @@
 title: MCP Best Practices & Practical Tips for Claude Code
 date_captured: 2026-06-09
 source: ce-best-practices-researcher agent (WebSearch + WebFetch synthesis)
-status: raw — not yet synthesized into PRACTICAL_NOTES.md
+status: synthesized
 relevant_outline_sections:
   - "1.5 MCP Integrations"
 ---

@@ -10,6 +10,25 @@ Chronological record of sessions, decisions made, and current state. Not a mirro
 
 ---
 
+## 2026-06-09 — Section 2 Synthesis Pass
+
+**Files synthesized (all marked `status: synthesized`):**
+- `raw_research_lookups/gsd-framework.md` → 2.3 GSD Framework + 2.1 Framework Philosophy
+- `raw_research_lookups/compound-engineering-framework.md` → 2.2 Compound Engineering Framework + 2.1, 2.5
+- `raw_research_lookups/what-better-models-enable.md` → Conceptual Throughline (both halves)
+
+**Also used:**
+- `imported_research/agentic_best_practices2.json` (`design_methodology_comparison` field) → 2.4 Other Patterns + 2.5 Integration framing
+  - Key insight from that field: GSD provides the strategic "why" (goal decomposition, verifiable sub-goals), CE provides the architectural "how" (modular specialized agents); the PEVC loop implements GSD principles in practice
+
+**Key framing decisions:**
+- GSD and CE presented as complementary, not competing — GSD for spec clarity and context isolation within a task, CE for compounding institutional knowledge across tasks
+- "Thin orchestrator pattern" and "router-first hybrid" called out as primitives that underlie both frameworks, not as separate frameworks to choose between
+- Conceptual Throughline grounded in the 91%/94%/79% failure statistics from the what-better-models-enable research; these numbers make the "intent clarity is non-negotiable" point empirically concrete
+- CE's 14-agent parallel code review used as the worked example of what the compound engineering pattern produces — concrete, specific, memorable
+
+---
+
 ## 2026-06-09 — Project Setup
 
 **Decisions:**
@@ -24,6 +43,65 @@ Chronological record of sessions, decisions made, and current state. Not a mirro
 - `questions_and_subjects/` as raw idea dump; `raw_research_lookups/` as unedited agent output
 - MCP best practices researched and saved to `raw_research_lookups/mcp-best-practices.md` (status: raw)
 - `imported_research/` added for vetted prior work; treat as higher trust than agent lookups
+
+## 2026-06-09 — Parallel bsearch Orchestration [PRESENTATION EXAMPLE]
+
+**What happened:**
+- Reviewed `questions_and_subjects/claude-code-mechanics.md` to identify open research areas
+- Skipped 5 topics already covered in `claude-code-agent-best-practices.md` (Commands/Skills/Subagents, Model Choice, Context Length, Permission Rules, Hooks)
+- Launched 5 Haiku subagents in parallel, one per genuinely open area, each writing to its own file in `raw_research_lookups/`
+
+**Why this is worth highlighting in the presentation:**
+- Demonstrates the full orchestration pattern: read existing knowledge → identify gaps → parallelize independent work → let agents write structured output
+- The skip step is non-obvious and important — don't re-research what you already have
+- Each agent gets a focused, scoped query (not a dump of all questions) — good prompt design matters even for subagents
+- Background agents + structured output files = non-blocking; main context stays clean
+- This is what Tier 2 (warm) agent orchestration looks like in practice
+
+**Candidate demo moment for Section 1.8 or Section 2 frameworks discussion.**
+
+---
+
+## 2026-06-09 — Section 1 Content Synthesized
+
+**Decisions:**
+- Fleshed out all Section 1 subsections (1.1–1.8) with actual presentation content, not just topic labels
+- Synthesized `claude-code-agent-best-practices.md` and `mcp-best-practices.md` into OUTLINE.md — both marked `status: synthesized`
+- Added content from general knowledge for areas with no raw research: 1.1 (intro framing), 1.2 (CLAUDE.md conventions), 1.4 (plugin architecture + config scope hierarchy)
+- Identified 1.4 (Plugins & Architecture) as still thin — no raw research exists; what's there is synthesized from general knowledge only; may want a dedicated research pass
+
+**New content added on top of existing research:**
+- CLAUDE.md vs AGENTS.md distinction (1.2)
+- Config scope hierarchy — session > project > user > system defaults (1.4)
+- Context construction priority order with explicit items (1.6)
+- Specific demo flow for Section 1.8 tied to this repo
+- "Context = the real resource" framing for model capability vs. token budget
+
+**Still raw (Section 2/3 research):**
+- `imported_research/agentic_best_practices1.json` and `2.json` — not yet synthesized; relevant to Section 2 frameworks
+
+---
+
+## 2026-06-09 — Section 1 Synthesis Pass
+
+**Files synthesized (all marked `status: synthesized`):**
+- `raw_research_lookups/claude-md-conventions.md` → 1.2 CLAUDE.md
+- `raw_research_lookups/claude-code-essential-commands.md` → 1.7 Essential Commands
+- `raw_research_lookups/claude-code-config-scope-hierarchy.md` → 1.4 Plugins & Architecture
+- `raw_research_lookups/claude-code-agents-md-rules.md` → 1.2 CLAUDE.md (AGENTS.md rules as soft constraints)
+- `raw_research_lookups/claude-code-context-construction.md` → 1.6 Context Construction
+
+**Key decisions and corrections:**
+- Config scope hierarchy corrected from 4 tiers to 5: Managed > CLI args > Local project > Project > User; previous outline had "session overrides" and "system defaults" but missed the Managed tier entirely and didn't name CLI args separately
+- Added deny-rule behavior: permission arrays merge across scopes; deny from any scope beats allow/ask at any level
+- CLAUDE.md is injected into the messages array (not the system prompt) — architectural explanation now in 1.6; this is why it doesn't break cross-user prompt caching
+- Degradation threshold is ~147k–152k tokens, not at the advertised 200k ceiling; effective usable space ~176k after fixed overhead
+- Output tokens cost ~5x more than input tokens — worth surfacing explicitly for the audience
+- AGENTS.md rules degrade past ~15 tool calls; positive framing cuts violations ~50%; hooks are the only hard enforcement mechanism
+- `/rewind` / double-Escape behavior clarified: checkpoint revert covers only Claude's changes, not external process side effects (bash commands, API calls)
+- New commands added to 1.7: `/rewind`, `/branch`, `/btw`, `/goal`, `/effort`, `/doctor`, `/status`, `/context`
+
+---
 
 ## 2026-06-09 — Structure Simplification
 
