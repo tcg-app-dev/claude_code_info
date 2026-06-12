@@ -62,7 +62,23 @@ last_updated: 2026-06-09
 - **Best practices**: Skills should encode decision trees, not just steps; they carry expertise that would otherwise require prompting
 
 ### 1.4 Plugins & Architecture
-- **Plugin system**: Extends Claude Code with custom tools, MCP servers, hooks, and commands packaged together
+- **What plugins are**: Installable, namespaced bundles that package the full extension surface — skills, agents, hooks, rules, and MCP servers — versioned and distributed as a unit
+  - Without plugins: each project manually assembles CLAUDE.md + individual skills + hooks per repo; plugins package all of that so it can be installed, shared, and kept in sync across a team
+  - The distinction: plugins are the *distribution format* for reusable Claude Code capabilities — the difference between a methodology you implement yourself vs. a toolkit you install
+- **What plugins contain** (the full extension surface bundled together):
+  - **Skills**: the primary user-facing interface; each skill in a plugin is auto-namespaced as `plugin-name:skill-name` to prevent conflicts
+  - **Agents** (`.claude/agents/`): specialized subagents with their own context, tool access, and model selection — parallel review workers, research specialists, etc.
+  - **Hooks**: lifecycle enforcement baked in — quality gates, security checks, formatters — active the moment the plugin is installed, no per-project wiring needed
+  - **Rules** (`.claude/rules/`): path-scoped behavioral governance; augments CLAUDE.md without inflating it; activates only for matching file patterns
+  - **MCP servers**: external data integrations packaged with the plugin; `CLAUDE_PLUGIN_ROOT` and `CLAUDE_PLUGIN_DATA` env vars scope plugin data cleanly
+- **Namespaced commands**: plugin skills use `plugin-name:skill-name` to prevent conflicts
+  - `/compound-engineering:ce-work`, `/compound-engineering:ce-brainstorm` — explicit, collision-free, immediately traceable to their source
+  - The plugin root `SKILL.md` is a special case: its `name` field changes the command name, so `ce-work` can surface as `/ce-work` if the plugin registers it that way
+- **CE and GSD as flagship plugins**: the frameworks in Section 2 aren't just methodologies — they ship as installable plugins
+  - Compound Engineering: 36 skills, 51 agents, a full parallel review pipeline, hooks for enforcement — installed once, available across all projects in seconds
+  - This is the practical implication: "adopting Compound Engineering" means installing a plugin, not months of process change; the entire skill set, agent roster, and enforcement hooks arrive together
+  - **The plugin format is what makes frameworks adoptable**: a shared plugin means shared conventions, shared review pipeline, shared knowledge structure — without it, every team member manually recreates the framework independently
+- **Enterprise control**: `strictPluginOnlyCustomization` managed setting forces all customization through plugins — an org-level guarantee that only sanctioned workflows run
 - **Architecture layers**:
   - Core agent (model + tool loop)
   - Tool layer (Bash, Read, Write, Grep, Glob, etc.)

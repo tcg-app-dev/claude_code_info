@@ -10,6 +10,50 @@ Chronological record of sessions, decisions made, and current state. Not a mirro
 
 ---
 
+## 2026-06-12 — Plugin Section Added to 1.4
+
+**Change:** Expanded OUTLINE.md section 1.4 with plugin-as-bundle content.
+
+**What was added:**
+- Plugin anatomy: installable bundles of skills + agents + hooks + rules + MCP servers
+- Namespaced command format (`plugin-name:skill-name`) and why it exists
+- CE and GSD as the flagship plugin examples (CE: 36 skills, 51 agents)
+- `strictPluginOnlyCustomization` enterprise setting
+- Framing: plugins are the *distribution format* that turns manual per-project assembly into a shared team toolkit
+
+**Why this matters for the presentation:**
+- Section 1.4 previously used "plugin system" as a vague one-liner then moved straight to architecture layers; the concept was unexplained
+- The segue to Section 2 was weak — CE and GSD felt abstract; now the connection is concrete: these are installable plugins with real slash commands and enforced hooks
+- The progression is now: individual components (CLAUDE.md, skills, hooks, MCPs) → plugins package them → CE/GSD are the canonical plugin frameworks → Section 2 explains how to use them
+
+**Sources used:** `raw_research_lookups/claude-code-skills-loading-and-best-practices.md` (plugin namespacing, plugin root SKILL.md), `raw_research_lookups/compound-engineering-framework.md` (36 skills, 51 agents), `raw_research_lookups/claude-code-config-scope-hierarchy.md` (Via plugins column, strictPluginOnlyCustomization), `raw_research_lookups/mcp-best-practices.md` (CLAUDE_PLUGIN_ROOT, CLAUDE_PLUGIN_DATA).
+
+---
+
+## 2026-06-09 — End of Session / Pickup Point
+
+**Current state:**
+- Sections 1 and 2 of OUTLINE.md are fully fleshed out with real presentation content
+- Section 3 (Self-Maintaining Knowledge Base) is still stub-only — this is the next area of work
+- The Conceptual Throughline (at bottom of OUTLINE.md) is complete
+
+**What's done:**
+- Section 1 (1.1–1.8): fully synthesized from 7 raw research files + imported research + three-tier architecture article
+- Section 2 (2.1–2.6): fully synthesized from 3 new research files + agentic_best_practices2.json
+- Conceptual Throughline: both "What Better Models Enable" and "What Better Models Don't Enable" are complete
+- All raw research files are marked `status: synthesized`
+
+**Next session — Section 3:**
+1. Read `questions_and_subjects/knowledge-base.md` to understand open questions
+2. Check `imported_research/` and `raw_research_lookups/` for anything relevant to knowledge base structure, drift prevention, ingestion patterns
+3. Launch bsearch agents for open areas (self-maintaining knowledge bases, drift prevention, structure/organization patterns, Claude Code as a KB tool)
+4. Run synthesis pass into OUTLINE.md 3.1–3.5
+5. After Section 3 is complete, do a full outline review pass for consistency and demo flow
+
+**No blockers.** Clean repo state, all agents finished, no pending research.
+
+---
+
 ## 2026-06-09 — Section 2 Synthesis Pass
 
 **Files synthesized (all marked `status: synthesized`):**
