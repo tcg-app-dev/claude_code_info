@@ -213,38 +213,35 @@ last_updated: 2026-06-09
 - **Core premise**: Each unit of engineering work should make subsequent units easier — not harder
   - Traditional codebases compound negatively: complexity grows, velocity drops
   - CE inverts this: bug fixes document categories, patterns become reusable tools, reviews teach the system
-  - Knowledge compounds through persistent context + systematic extraction + automatic retrieval
+- **Four assumptions CE is built on**:
+  1. Sessions are stateless — learned context evaporates unless explicitly codified
+  2. Knowledge is repo-local — the repository is the natural boundary
+  3. Codification feels like a tax — developers resist it; benefits accrue to future sessions
+  4. Codified knowledge naturally rots — without maintenance, it becomes a liability, not an asset
 - **The four-phase loop** (ratio matters as much as order):
-  - **Brainstorm/Plan (40%)**: `/ce-brainstorm` surfaces edge cases, constraints, success criteria; `/ce-plan` builds an implementation plan rooted in your actual codebase — guardrails, not guesses
-  - **Work/Execute (20%)**: `/ce-work` executes against the plan; bounded by guardrails; writes implementation, tests, and docs
-  - **Review (20%)**: `/ce-code-review` dispatches 14 specialized agents simultaneously — architecture, security, performance, testing, docs, accessibility, conventions, and more; not a single pass but a parallel specialist team
-  - **Compound (20%)**: `/ce-compound` extracts what was learned and codifies it; solutions go into `docs/solutions/` with YAML frontmatter; patterns update `CLAUDE.md`; next cycle starts richer
-- **The 14-agent parallel code review** as a pattern example:
-  - Architecture, security, performance, testing, accessibility, docs, framework conventions, linting, database, integration — each a focused specialist, all running simultaneously
-  - Some agents trigger conditionally (security reviewer fires on auth-related diffs); others run always
-  - This is Compound Engineering's philosophy made concrete: parallel specialized feedback beats single-pass sequential review
-- **Knowledge compounding mechanism**:
-  - `CLAUDE.md` / `AGENTS.md`: agent preferences and project conventions read every session; your feedback becomes system defaults
-  - `docs/solutions/`: searchable, indexed, categorized — agents check project knowledge before external search
-  - `STRATEGY.md`: product anchor; planning agents read it as grounding so features trace to goals
-  - Research agents prioritize project-specific context over generic web results
-- **When to use CE**:
-  - Complex, long-lived codebases with team stability — the compounding benefit grows over months
-  - Knowledge-heavy domains where implicit conventions exist (performance patterns, security constraints, architectural decisions)
-  - High-cost mistake environments (financial systems, security-critical code) where parallel review pays for itself
-  - Ongoing iterative product work where feature N+1 should be faster than feature N
-- **When CE is the wrong fit**: greenfield throwaway work, hackathons, short-lived MVPs, solo experiments — the setup overhead outweighs the compounding ROI
+  - **Brainstorm/Plan (40%)**: surfaces edge cases, builds codebase-grounded plan with guardrails
+  - **Work/Execute (20%)**: executes against the plan; bounded scope
+  - **Review (20%)**: 14 specialized agents simultaneously — architecture, security, performance, testing, docs, and more
+  - **Compound (20%)**: extracts learnings; codifies patterns; next cycle starts richer
+- **The five codification surfaces**: instruction files (`CLAUDE.md`), skills (workflow packages), hooks (deterministic enforcement), subagents (specialized reviewers), tests/evals (intent as executable criteria)
+- **"Ship, Codify, Move On"** — the methodology:
+  - Codification is the closing condition for every unit of work, not an optional afterward
+  - Heuristic: encode a lesson after three developers have re-learned it
+  - **Garbage collection is non-negotiable**: contradictory rules compound negatively; empirical failure case: one team accumulated 200 contradictory rules + 40 stale skills = negative returns (more time arguing with rules than building)
+- **When to use CE**: complex, long-lived codebases; high-cost mistake environments; ongoing iterative work; team stability
+- **When CE is wrong**: greenfield throwaway work, hackathons, short-lived MVPs
 
 ### 2.3 GSD (Getting Shit Done) Framework
 - **Core premise**: Specs are prompts — the quality of your specification directly determines the quality of the output
-  - GSD is a context engineering system first; the spec-driven philosophy follows from that
+  - Three theoretical foundations: meta-prompting (orchestrating prompts with prompts), context engineering (deliberately managing what's in-context at each phase), spec-driven development (define before build)
   - The problem it solves: context rot — output quality degrades silently as context windows fill, well before token limits hit
-  - At 50%+ context utilization, agents begin cutting corners; at 70%+, hallucinations increase and requirements get forgotten
-- **Four-phase workflow** (each phase gets a fresh context window):
-  - **Discuss**: Socratic clarification before any planning; surfaces gray areas in UX behavior, API formats, error handling, edge cases; scores ambiguity — clear areas move forward, ambiguous areas get resolved or explicitly deferred
-  - **Plan**: Specialized subagents (researcher, planner, plan checker) create 2–3 atomic, executable tasks per phase; fail-fast if spec is still unclear — better to surface confusion during planning than during execution
-  - **Execute**: Each plan runs in a completely fresh 200k-token context window; no accumulated conversation history; tasks run in parallel waves where independent, sequentially where dependent; each completed task gets an atomic git commit
-  - **Verify**: Answers one question — does what was built match the plan? Runs against measurable success criteria; includes executable verification commands
+- **Six-phase workflow** (state externalizes to files between phases: `PROJECT.md`, `REQUIREMENTS.md`, `ROADMAP.md`, `STATE.md`, `CONTEXT.md`):
+  - **Initialize**: transform questions into requirements; produces `REQUIREMENTS.md`, `ROADMAP.md`
+  - **Discuss**: Socratic clarification; captures implementation decisions (API shapes, layouts, technical choices); ambiguity map: clear / ambiguous / blocked
+  - **Plan**: researcher + planner + plan checker subagents; 2–3 atomic, executable tasks; fail-fast if spec unclear
+  - **Execute**: fresh 200k-token context per executor; parallel waves for independent tasks; atomic git commit per task
+  - **Verify**: does what was built match the plan? Measurable, executable verification criteria
+  - **Ship**: PRs, milestone completion, integration
 - **Six things a good GSD spec covers**:
   1. **Commands**: executable commands with full flags — not "run the tests" but `npm test -- --coverage --watchAll=false`
   2. **Testing**: framework, what to run, coverage expectations
@@ -305,30 +302,75 @@ last_updated: 2026-06-09
 
 ## Section 3: Self-Maintaining Knowledge Base + Demo
 
-### 3.1 Knowledge Base as Project Management
-- The repository as a self-maintaining artifact
-- Benefits of documentation-driven project management
+### 3.1 The Self-Maintaining Knowledge Base
+- **The decay problem**: Knowledge bases fail in a predictable pattern — grows fast, maintenance burden outpaces contribution, trust collapses
+  - Typical failure timeline: 18–24 months after initial build without active governance
+  - 67% of users permanently avoid a knowledge source after one incorrect result
+  - Failure modes: stale docs, duplicates with no canonical owner, broken links, orphan pages, no provenance, no governance
+- **What "self-maintaining" means**: Maintenance decisions made at ingestion time (not retroactively); tooling handles mechanical checks; humans handle judgment calls
+- **The three-layer model**:
+  - **Layer 1 — Immutable raw sources**: Permanent record; never edited post-ingestion; all synthesis happens downstream (`raw_research_lookups/`, `imported_research/`)
+  - **Layer 2 — Compiled output layer**: Synthesized, cross-referenced, integrated knowledge (`OUTLINE.md`, `docs/solutions/`)
+  - **Layer 3 — Schema / governance**: Operating rules embedded in structure; defines what valid content looks like (`CLAUDE.md`, `AGENTS.md`)
+- **The key invariant**: Raw sources are never modified after ingestion — errors are traceable; re-synthesis is always possible
+- **Connection to the three-tier context model**: T1 (CLAUDE.md) = Schema/Governance; T2 (skills/subagents) = the ingestion and synthesis pipeline; T3 (docs/MCP) = the compiled knowledge layer queried on demand
 
 ### 3.2 Structure & Organization
-- Principles for organizing knowledge
-- File structure and naming conventions
-- How to prevent chaos as content grows
+- **Minimum viable structure** — pieces that prevent chaos as content grows:
+  - Immutable sources directory with frontmatter tracking (title, date, source, status)
+  - Compiled output layer
+  - Schema/governance doc (CLAUDE.md-equivalent)
+  - Change log (WORKING_LOG.md — auditable history of ingest decisions)
+  - Optional: KNOWLEDGE_INDEX.md manifest (page titles, owners, last-verified, status, inbound link count)
+- **Frontmatter is the structural backbone**: Every raw source needs: title, date_captured, source, status, relevant_sections
+  - The `status` field is a one-way gate: `raw` → `synthesized` → `deprecated` — tracks lifecycle, prevents redundant work
+- **Schema document as governance**:
+  - Defines layers and their rules
+  - Encodes routing logic: check existing files before running new research; synthesize higher-trust sources first
+  - Without governance rules, contributions don't follow the structure — the schema degrades by drift
+- **One canonical page per concept**: Fragmentation is the entropy attractor; partial pages accumulate and contradict
+- **What doesn't scale**: Flat file dumps with no frontmatter; nested folders without traversal rules; no governance ("anyone writes anywhere")
 
 ### 3.3 Ingestion Patterns
-- How new information integrates
-- Linking and referencing
-- Building connections between concepts
+- **Three ingestion modes**:
+  - **Supervised** (one at a time): High coherence, slow — for high-stakes or ambiguous sources
+  - **Batch**: Fast, scales — requires robust lint to catch contradictions introduced in parallel
+  - **Hybrid (recommended)**: Batch for speed + immediate automated lint + ambiguities escalated to human review
+- **The supervised ingestion pattern** (this repo):
+  1. Question surfaces in `questions_and_subjects/<area>.md`
+  2. Research agent (`/bsearch`) writes to `raw_research_lookups/<topic>.md` with frontmatter
+  3. Synthesis pass: check existing files for overlap → synthesize from higher-trust sources first → update output layer
+  4. Mark raw file `status: synthesized`; log decision in WORKING_LOG.md
+- **One source → multiple pages**: A single raw file should update multiple output sections — prevents fragmentation
+- **Closing the feedback loop**: Query miss → logged gap → research question → new ingestion → future query succeeds
+  - Without this loop: gaps accumulate, agents repeat the same searches, the KB grows but doesn't improve
+- **Preventing fragmentation**: Check for existing canonical page before creating a new one; schema doc encodes the check-before-ingest rule
 
 ### 3.4 Consistency & Drift Prevention
-- Maintaining coherence as content accumulates
-- Identifying and preventing duplication
-- Review cycles and maintenance workflows
+- **What drift looks like**: Two files with incompatible claims; pages referencing reversed decisions; orphan pages; superseded research cited as current
+- **Lint passes** — the most scalable mechanism:
+  - LLMs can check every page for: contradictions, stale claims, orphan pages, missing cross-references, schema violations, data gaps
+  - Humans cannot do this manually at scale — LLM-powered lint is a genuinely new capability
+- **Typed relationship edges** (structural drift detection):
+  - `extends` / `contradicts` / `supersedes` / `supports` / `deprecates` — typed edges enable automated reasoning
+  - `contradicts` → flag for resolution; `supersedes` → archive A, redirect references to B
+- **Provenance tracking**: Every claim needs source, date, confidence (0–1), last re-verification timestamp — makes errors traceable
+- **Confidence-gated automation**: High confidence (≥0.8) → auto-deploy; medium → human review queue; low (<0.5) → halt, do not integrate
+- **Maintenance cadence**: Weekly (lint for contradictions, stale claims); Monthly (orphan detection); Quarterly (schema audit, archiving)
+- **In this repo**: One-way status gate + WORKING_LOG.md as audit trail + coherence check protocol in CLAUDE.md; automated lint is the next step as the KB grows
 
 ### 3.5 Applied Demo: Section 3
-- This repository itself as the demonstration
-- Show how it avoids drift
-- Show how new concepts integrate
-- Show maintenance and review processes
+- **The meta-reveal**: The audience has been watching this KB maintained in real time — trace any claim in the presentation to its source file
+- **Demo beats** (~6–8 min):
+  1. Show the three-layer structure: `raw_research_lookups/` → `OUTLINE.md` → `CLAUDE.md`; open a raw file, show frontmatter and `status: synthesized`
+  2. Trace a specific claim to its source file (grep for a number or fact; show the source URL in the raw file)
+  3. Show WORKING_LOG.md — point to a synthesis decision entry; show it's decisions only, not a mirror of content
+  4. Show a drift prevention check live: grep for existing content before adding new material, or ask Claude to check for overlaps
+- **The closing point** (whole talk):
+  - Section 1: Give Claude the right context
+  - Section 2: Structure your work for autonomous execution
+  - Section 3: Build the KB that makes the next task start richer
+  - Common thread: **compounding investment in clarity** — every hour of structure investment returns more than one hour of leverage
 
 ---
 

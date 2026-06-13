@@ -1,0 +1,256 @@
+{
+    "input": "\"Compound Engineering\" and \"Get Shit Done\" are two popular agentic coding frameworks. What theoretical bases and assumptions are they built upon, and what other similar frameworks are there? What empirical or theoretical justifications for efficacy does each have? Which are considered best for what purposes?",
+    "output": {
+      "executive_summary": "- **Compounding Knowledge Thesis**: Compound Engineering's core insight - that codified lessons should make each subsequent feature cheaper than the last - directly mirrors Anthropic's \"compounding knowledge systems\" framework, where three multipliers (agent capabilities, orchestration, human experience) produce step-function productivity gains [executive_summary[0]] [25] -> invest in codification surfaces early, but maintain garbage collection discipline.\n- **Context Rot as Central Problem**: GSD's founding assumption - that AI output quality degrades as the context window fills - is the most widely shared problem across frameworks; every major system except Agentic Coding Principles externalizes state to files to solve it GSD npm README -> choose frameworks that persist context across sessions for any multi-day project.\n- **Agent-First Outperforms IDE-First**: The first rigorous causal study found \"Agent-First\" repos saw **36.25% more commits** and **76.59% more lines added** versus IDE-First repos at just **4.01% and 1.01%** respectively, though quality trade-offs remain [executive_summary[1]] [28] -> autonomous agent frameworks deliver measurably higher velocity, but require quality guardrails.\n- **No Rigorous A/B Tests of Frameworks**: Empirical evidence for specific frameworks remains anecdotal - case studies and self-reported metrics, not controlled experiments -> treat \"best for X\" claims as heuristics informed by theory, not proven facts.\n- **TDD vs Spec-First as Competing Paradigms**: Superpowers mandates test-first coding; Spec Kit and GSD mandate spec-first planning. These address different failure modes (wrong implementation vs wrong intent) -> select based on whether your risk is buggy code or misaligned features.\n- **Role Governance Simulates Organizational Checks**: GStack's 23-role model (CEO, Security Officer, QA Lead) operationalizes Conway's Law for AI - preventing single-dimension optimization by enforcing multi-stakeholder review [executive_summary[2]] [42] -> adopt when shipping product without a human team to provide diverse perspectives.\n- **Orchestration Complexity Gradient**: Frameworks range from single-agent-with-rules (Agentic Coding Principles) to multi-agent-with-isolated-worktrees (OMX). Each step up in complexity solves a new class of problem but introduces coordination overhead -> start simple and add orchestration only when you hit a demonstrated ceiling.\n- **Garbage Collection is Non-Negotiable**: Compound Engineering's failure case - a team that accumulated 200 contradictory rules and 40 stale skills, causing developers to spend more time arguing with rules than building - proves that codification without pruning becomes a compounding liability [executive_summary[3]] [6] -> any codification strategy needs a maintenance cadence.\n- **5-7x Throughput from Parallelization**: Amux's spec-driven development guide claims a 5-7x throughput multiplier by enabling parallel agent execution against pre-written specs [executive_summary[4]] [20] -> spec-first is not just about correctness; it is the precondition for parallelism.\n- **Garry Tan's 810x Claim Requires Scrutiny**: GStack's creator reports a 2026 run rate of approximately 810x his 2013 output in logical code changes (11,417 vs 14 lines/day) [executive_summary[2]] [42]. This conflates AI capability with framework efficacy and is self-measured -> treat as directional, not dispositive.\n- **Anthropic's Simplicity Principle as Guardrail**: Anthropic's Building Effective Agents guide recommends maintaining simplicity, prioritizing transparency, and carefully crafting the agent-computer interface - a check against over-engineering with complex multi-agent setups [executive_summary[5]] [12] -> use the simplest framework that solves your actual problem.\n\n---",
+      "compound_engineering_the_compounding_asset_model": "### Theoretical Basis\n\nCompound Engineering is built on a single foundational proposition: **\"Each feature should make subsequent features easier to build, not harder\"** [compound_engineering_the_compounding_asset_model[0]] [6]. This inverts the traditional engineering cost curve, where each new feature adds complexity that makes the next feature more expensive. The mechanism is codification: converting lessons from every shipped unit of work - bug fixes, features, code reviews - into \"durable, agent-readable surfaces\" so that the next feature is genuinely cheaper than the last.\n\nThe framework makes four explicit assumptions about how AI coding agents operate:\n\n1. **Sessions are stateless by default** - learned context evaporates between sessions unless explicitly codified.\n2. **Knowledge is repo-local** - the repository is the natural boundary for agent knowledge.\n3. **Codification feels like a tax** - developers resist it because the benefit accrues to future sessions, not the current one.\n4. **Codified knowledge naturally rots** - without maintenance, rules become contradictory or stale, turning the asset into a liability [compound_engineering_the_compounding_asset_model[0]] [6].\n\nThese assumptions lead to a core design pattern: the \"Regenerative Software\" pattern, which treats specs and evals as durable assets and code as disposable output. The theoretical model treats codified knowledge as a **compounding asset** - each rule, skill, or hook added to the codebase reduces the marginal cost of the next feature, producing increasing rather than diminishing returns over time.\n\n### Five Canonical Surfaces\n\nCompound Engineering defines five surfaces where codified lessons can be embedded:\n\n| Surface | Purpose | Example |\n|---|---|---|\n| **Instruction file rules** | General directives (\"always do X\") | CLAUDE.md, .cursor/rules |\n| **Skills** | Workflow packages for complex procedures | A \"review PR\" skill |\n| **Hooks** | Deterministic enforcement at event boundaries | Pre-commit hooks, CI gates |\n| **Subagents** | Specialized review lenses | Security reviewer, performance auditor |\n| **Tests/evals** | Encoding intent through verifiable assertions | Unit tests, acceptance criteria |\n\n### Methodology: Ship, Codify, Move On\n\nThe framework mandates codification as a **closing condition** for every unit of work. The cycle is: ship, codify, then move on. A critical nuance is the **\"three corrections from three developers\" rule** - a heuristic for when a lesson has stabilized enough to warrant encoding. Premature codification (encoding situational one-offs as permanent rules) is explicitly warned against.\n\nTo prevent codified knowledge from becoming a \"compounding liability,\" the framework requires a **Garbage Collection** maintenance loop: a disciplined pruning cadence that removes contradictory or stale rules. The framework's failure case is instructive: a team that skipped garbage collection accumulated 200 contradictory rules and 40 stale skills, causing developers to spend more time arguing with rules than building [compound_engineering_the_compounding_asset_model[0]] [6].\n\nThe Compound Engineering Plugin implementation provides 19 specialized agents, 22 commands, and 29 skills across five core workflow commands: **Brainstorm, Plan, Work, Review, and Compound** (documentation). A standout feature is the **14-reviewer pipeline** that runs parallel specialized reviewers per change [compound_engineering_the_compounding_asset_model[1]] [9].\n\n### Empirical Evidence\n\n- **Two-engineer team** shipping an email assistant reduced the marginal cost of features by adding approximately 60 rules to an instruction file over six months [compound_engineering_the_compounding_asset_model[0]] [6].\n- **Solo developer** reduced agent steering needs by adding 18 rules, 3 skills, and 1 pre-commit hook over a quarter [compound_engineering_the_compounding_asset_model[0]] [6].\n- **Failure case**: Team that skipped garbage collection accumulated 200 contradictory rules and 40 stale skills, producing negative returns [compound_engineering_the_compounding_asset_model[0]] [6].\n\n---",
+      "get_shit_done_gsd_the_context_engineering_model": "### Theoretical Basis\n\nGSD is built on the concept of **\"context rot\"** - the observed quality degradation that occurs as an AI agent's context window fills with accumulated information from a long working session GSD npm README. The framework's core assumption is that a single long-running agent session produces declining output quality, and that the solution is to keep the main context clean by delegating heavy work to subagents - researchers, planners, and executors - who each start with a fresh context window.\n\nGSD synthesizes three theoretical concepts:\n\n1. **Meta-prompting** - using structured prompts to orchestrate how other prompts are constructed and executed, rather than issuing raw instructions to a single agent.\n2. **Context engineering** - deliberately managing what information is in the agent's context window at each phase, externalizing state to files rather than relying on conversation history.\n3. **Spec-driven development** - defining what to build in structured specifications before implementation begins, separating intent from execution.\n\n### Six-Command Loop\n\nGSD's methodology follows a structured six-phase cycle:\n\n| Phase | Purpose | Mechanism |\n|---|---|---|\n| **Initialize** | Transform questions/research into requirements | Creates REQUIREMENTS.md and ROADMAP.md |\n| **Discuss** | Capture specific implementation decisions | Records API shapes, layouts, technical choices |\n| **Plan** | Research, plan, and verify approach | Loop of research, planning, and verification |\n| **Execute** | Run plans in parallel waves | Each executor uses a fresh 200K-token context |\n| **Verify** | Manual acceptance testing | Dedicated debug agents diagnose failures, generate fix plans |\n| **Ship** | Create PRs, complete milestones | Final integration and delivery |\n\n### Structured Artifacts and Wave Execution\n\nGSD externalizes all state to structured Markdown and XML files: **PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, and CONTEXT.md** GSD npm README. These ensure every new session is aware of the current position and all previous decisions, even when the context window is reset. The \"Wave Execution Model\" runs parallel executor agents, each starting with a clean 200K-token context, preventing context rot from degrading implementation quality.\n\n### Empirical Evidence\n\nGSD's evidence is primarily architectural: the framework was designed to address projects \"where a single session would exhaust its context window multiple times\" [get_shit_done_gsd_the_context_engineering_model[0]] [22]. No controlled experiments are cited. The theoretical justification draws on the well-documented phenomenon of LLM quality degradation in long contexts, which is supported by academic research on attention dilution in extended sequences.\n\n---",
+      "other_agentic_coding_frameworks": "### Superpowers: Test-Driven Development Enforcer\n\n**Theoretical basis**: Superpowers applies classical software engineering principles - **YAGNI (You Aren't Gonna Need It), DRY (Don't Repeat Yourself), and strict red/green TDD** - to AI coding agents [other_agentic_coding_frameworks[0]] [31]. Its core assumption is that AI agents, left unconstrained, will write code before tests, over-engineer solutions, and produce unverified implementations. The framework enforces the RED-GREEN-REFACTOR cycle: a failing test must exist before any production code, minimal code is written to pass, and refactoring follows.\n\n**Seven-phase pipeline**: (1) Brainstorming with Socratic refinement, (2) Git worktree isolation, (3) Writing plans as 2-5 minute tasks with exact file paths, (4) Subagent-driven development with human checkpoints, (5) TDD cycle execution, (6) Code review against the plan, (7) Branch finishing with merge/PR management [other_agentic_coding_frameworks[0]] [31].\n\n**Key differentiator**: The framework spawns a **fresh subagent per task** to prevent context drift, and includes a safeguard that triggers architectural review after three unsuccessful fix attempts [other_agentic_coding_frameworks[1]] [35].\n\n**Empirical evidence**: The chardet maintainer reportedly achieved a **41x performance improvement** rewriting chardet v7.0.0 using Superpowers [other_agentic_coding_frameworks[2]] [22].\n\n### GStack: Role Governance and the Virtual Engineering Team\n\n**Theoretical basis**: GStack, created by YC President Garry Tan, is built on **role governance** - the observation that a single AI agent left to its own devices will optimize for one dimension (usually speed of implementation) while neglecting others (UX polish, security, architecture coherence) [other_agentic_coding_frameworks[3]] [42]. The framework simulates a 23-person engineering team by installing 23 specialist skills into Claude Code, including roles such as CEO (product rethinking), Eng Manager (architecture), Designer (catching \"AI slop\"), Security Officer, QA Lead, and Release Engineer.\n\nGStack explicitly addresses **Andrej Karpathy's identified AI coding failure modes**: wrong assumptions, overcomplexity, orthogonal edits, and imperative over declarative coding. The methodology follows a sprint process: Think -> Plan -> Build -> Review -> Test -> Ship -> Reflect.\n\n**Empirical evidence**: Garry Tan reports a 2026 run rate of approximately **810x** his 2013 pace in logical code changes (11,417 vs 14 lines/day), and notes that his 2026 output through mid-April was 240x his entire 2013 output [other_agentic_coding_frameworks[3]] [42]. These are self-reported metrics from a single highly experienced developer, not controlled experiments.\n\n### Spec Kit: Constitutional Spec-Driven Development\n\n**Theoretical basis**: Spec Kit implements **Constitutional SDD** - a specification-first approach where a `constitution.md` file provides immutable guardrails that all specifications must satisfy [other_agentic_coding_frameworks[2]] [22]. Its core assumption is that without explicit constraints, AI agents will drift from organizational requirements during implementation.\n\nThe framework uses a six-phase sequential pipeline triggered by slash commands, and excels when specifications must be \"formal and auditable\" - making it suited for regulated environments or contract work.\n\n### Spec Kitty: The Delivery Control Plane\n\n**Theoretical basis**: Spec Kitty is an expansion of GitHub's Spec Kit, optimized for Claude Code [other_agentic_coding_frameworks[4]] [38]. Its founding insight is that agent work fragments across tools and chat threads, losing crucial context. It positions itself as a **\"delivery control plane\"** - a standardized layer between product planning and agentic coding that keeps AI-assisted work visible and aligned with product intent.\n\nIts five-stage workflow - setting guardrails, specifying, planning, executing locally, and review/prove - adds richer workflow orchestration than Spec Kit, particularly for multi-agent scenarios. It uses git worktrees for parallel development and repository-native mission artifacts for state persistence [other_agentic_coding_frameworks[4]] [38].\n\n### OMX (Oh-My-Codex): The Team Runtime\n\n**Theoretical basis**: OMX assumes that **most agent failures result from premature execution** - agents that begin coding before requirements are fully clarified [other_agentic_coding_frameworks[5]] [49]. It is designed as an orchestration layer and wrapper for Codex CLI, following the oh-my-zsh model of enhanced defaults without replacing the core engine.\n\nIts \"Canonical Workflow\" includes: (1) `$deep-interview` - a Socratic questioning loop to probe scope and constraints, (2) `$ralplan` - phased implementation planning with effort estimation, (3) Execution via `$ralph` (single-owner) or `$team` (parallel), (4) Merge and verify. OMX uses tmux to manage worker panes and git worktrees to provide each worker with an isolated workspace. It supports mixed-provider teams (combining Codex CLI and Claude Code) and a priority notepad system to address the \"compaction problem\" in long sessions.\n\n**Empirical evidence**: OMX gained over 20,500 GitHub stars and is described as the \"de facto orchestration standard\" for teams running substantial multi-agent operations [other_agentic_coding_frameworks[5]] [49]. Adoption metrics, not productivity measurements.\n\n### Agentic Coding 6 Principles and 28 Practices\n\n**Theoretical basis**: This framework is a normative guide that moves developers **\"Beyond Vibe Coding to Agentic Coding\"** [other_agentic_coding_frameworks[6]] [11]. Its six principles are:\n\n1. **Developer Accountability** - the human holds ultimate responsibility for code quality, security, and maintainability; AI is merely a tool.\n2. **Understand and Verify** - prohibits blind acceptance of AI code to prevent hidden bugs.\n3. **Prioritize Security and Confidentiality** - restricts sensitive information in external AI agents.\n4. **Maintain Code Quality, Standards, Consistency** - ensures AI code meets team conventions.\n5. **Human-Led Design and Critical Thinking** - the developer leads core architecture and business logic.\n6. **Recognize AI's Limitations and Adapt** - acknowledges hallucinations, bias, and context boundaries.\n\nIts 28 practices span prompting (specific prompting, task decomposition, few-shot prompting), workflow (plan first/code later, exploration first, context management), quality (immediate check, prohibit incomprehensible code, revertible checkpoints), and collaboration (share team knowledge, fearless experimentation). This is the only framework that does not implement a specific agent architecture - it is a principles layer that can be applied with any tool.\n\n---",
+      "shared_theoretical_underpinnings": "### Anthropic's Agent Design Framework\n\nAnthropic's \"Building Effective Agents\" guide provides the theoretical scaffolding shared implicitly by most frameworks [shared_theoretical_underpinnings[0]] [12]. Three design principles recur:\n\n1. **Simplicity** - prefer simple, composable patterns over complex frameworks.\n2. **Transparency** - explicitly show the agent's planning steps.\n3. **Agent-Computer Interface (ACI)** - rigorously document and test tools, analogous to API design.\n\nAnthropic defines four orchestration patterns that map directly to framework choices:\n\n| Pattern | Description | Framework Example |\n|---|---|---|\n| **Prompt Chaining** | Sequential steps, each processing previous output | GSD's Initialize -> Discuss -> Plan pipeline |\n| **Orchestrator-Workers** | Central LLM delegates to worker LLMs | OMX's `$team`, GSD's wave execution |\n| **Evaluator-Optimizer** | One LLM generates, another evaluates | Compound Engineering's 14-reviewer pipeline, Superpowers' code review |\n| **Autonomous Agent** | LLM uses tools based on environmental feedback | GStack's sprint cycle |\n\n### Spec-Driven Development as Cross-Framework Pattern\n\nSpec-driven development (SDD) - writing structured specifications before implementation - is the most widely shared methodological commitment across frameworks. GSD, Spec Kit, Spec Kitty, and OMX all enforce spec-first workflows. The theoretical justification, articulated in the Amux guide, is twofold: **writing a spec takes less time than correcting an agent that guessed wrong**, and specs enable **5-7x throughput multipliers** through parallel execution, because multiple agents can implement independent specs simultaneously against isolated worktrees [shared_theoretical_underpinnings[1]] [20].\n\nSDD also provides the precondition for objective review: acceptance criteria are executable, binary (pass/fail) commands like `make test` or `curl` that make review objective and allow agents to self-verify before committing. This shifts quality assurance from subjective human judgment to automated verification.\n\n### Context Engineering as Shared Problem\n\nEvery framework except Agentic Coding Principles addresses what might be called the **context management problem**: how to prevent LLM quality degradation over long working sessions. The solutions form a spectrum:\n\n- **GSD**: Externalize all state to Markdown/XML files; reset context per subagent.\n- **Superpowers**: Spawn fresh subagent per task; two-stage review prevents drift.\n- **OMX**: Priority notepad system; cross-session memory via `.omx/` directory.\n- **Compound Engineering**: Codify lessons into repo-level surfaces; garbage collection prevents rot.\n- **GStack**: Role-based context partitioning; each role has bounded scope.\n\n---",
+      "empirical_and_theoretical_justifications": "### Rigorous Academic Evidence\n\nThe strongest empirical finding comes from Agarwal, He, and Vasilescu (2025) at Carnegie Mellon, who used a staggered difference-in-differences design on the AIDev dataset of open-source repositories [empirical_and_theoretical_justifications[0]] [28]:\n\n| Metric | Agent-First Repos | IDE-First Repos |\n|---|---|---|\n| Commit increase | **+36.25%** | +4.01% |\n| Lines added increase | **+76.59%** | +1.01% |\n| Quality impact | Both groups: slight quality degradation | Both groups: slight quality degradation |\n\nThis study validates the **velocity advantage** of autonomous agent workflows (the paradigm underlying all frameworks discussed) over IDE-based assistance, but also confirms that quality guardrails remain necessary - both groups showed slight quality degradation measured by cognitive complexity, static-analysis warnings, and duplicated-line density via SonarQube.\n\n### Framework-Specific Evidence\n\n| Framework | Evidence Type | Finding | Strength |\n|---|---|---|---|\n| Compound Engineering | Case study (n=2) | ~60 rules reduced marginal feature cost over 6 months | Moderate - small sample, self-reported |\n| Compound Engineering | Case study (n=1) | 18 rules + 3 skills + 1 hook reduced steering | Moderate |\n| Compound Engineering | Failure case | 200 contradictory rules caused negative returns | Strong - demonstrates boundary condition |\n| GSD | Design rationale | Built for projects exhausting context multiple times | Weak - architectural argument, no measurement |\n| GStack | Self-report (n=1) | 810x code output vs 2013 baseline | Weak - single subject, conflates AI and framework |\n| Superpowers | Case study | chardet v7.0.0: 41x performance improvement | Moderate - notable project, but not framework-isolated |\n| OMX | Adoption metric | 20,500+ GitHub stars; \"de facto orchestration standard\" | Weak - popularity, not efficacy |\n| SDD (general) | Theoretical estimate | 5-7x throughput multiplier from parallelization | Moderate - theoretically grounded, not empirically measured |\n\n### Anthropic's 2026 Trends Report: Industry-Scale Evidence\n\nAnthropic's report cites case studies from production deployments [empirical_and_theoretical_justifications[1]] [25]:\n\n- **Fountain**: 50% faster screening and 40% quicker onboarding via hierarchical multi-agent orchestration.\n- **Dialpad**: Automated 50,000+ integration test cases monthly through agentic testing.\n- **Mercor**: Scaled hiring assessments to 300K+ candidates using multi-agent evaluation pipelines.\n\nThese validate multi-agent orchestration at scale but do not isolate specific frameworks.\n\n---",
+      "which_frameworks_are_best_for_what_purposes": "| Framework | Best For | Key Trade-off |\n|---|---|---|\n| **Compound Engineering** | Quality-obsessed shipping; production systems where defect cost is high; teams building long-lived codebases | Thoroughness over speed; 14-reviewer pipeline catches issues but adds latency |\n| **Get Shit Done (GSD)** | Multi-day complex projects that exhaust context windows; large features requiring research, planning, and parallel execution | Complexity of structured artifacts; overhead for small tasks |\n| **Superpowers** | Solo developers needing test discipline; greenfield projects where TDD rigor prevents accumulation of technical debt | Strict TDD can slow prototyping; less suited for exploratory work |\n| **GStack** | Founder-engineers shipping product solo; anyone who needs multi-perspective review without a human team | Opinionated 23-role model may be overkill for focused engineering tasks |\n| **Spec Kit** | Teams with formal requirements; regulated environments or contract work where specs must be auditable | Sequential pipeline lacks parallelism; heavier documentation overhead |\n| **Spec Kitty** | Engineering orgs needing delivery visibility; teams using multiple AI agents who need workflow coordination | Adds a layer between product and coding; requires organizational buy-in |\n| **OMX** | Multi-agent team orchestration on Codex CLI; teams needing isolated worktrees, mixed-provider fleets, and persistent memory | Codex CLI-specific; more infrastructure to manage |\n| **Agentic Coding Principles** | Teams wanting a normative guide rather than a tool; organizations establishing AI coding standards without mandating a specific architecture | No enforcement mechanism; relies on developer discipline |\n\n### Decision Framework\n\n**Choosing between these frameworks requires answering three questions:**\n\n1. **What is your primary failure mode?** If bugs and code quality are the main risk, Compound Engineering (compounding review) or Superpowers (TDD enforcement) address this directly. If misaligned intent is the risk, GSD or Spec Kit force spec-first planning. If single-dimension optimization is the risk, GStack's role governance provides multi-stakeholder review.\n\n2. **How long are your working sessions?** For single-session tasks, Superpowers or Agentic Coding Principles suffice. For multi-day projects that exhaust context, GSD's wave execution and structured artifacts are necessary. For persistent multi-agent operations, OMX provides the orchestration infrastructure.\n\n3. **What is your organizational context?** Solo developers should consider Superpowers (TDD) or GStack (virtual team). Small teams building long-lived software benefit from Compound Engineering's compounding knowledge model. Regulated enterprises need Spec Kit or Spec Kitty for audit trails. Teams running large parallel operations need OMX.\n\n---",
+      "synthesis_cross_cutting_insights_and_tensions": "### The Compounding vs. Speed Tension\n\nCompound Engineering and GSD represent fundamentally different theories of value creation. Compound Engineering bets that investing in codification surfaces (rules, skills, hooks, subagents, tests) produces compounding returns over time - the marginal cost of each feature decreases. GSD bets that investing in context management (fresh subagent contexts, structured artifacts, wave execution) preserves output quality across long sessions - the marginal quality of each hour of work stays constant rather than degrading. These are not contradictory but they allocate attention differently: Compound Engineering optimizes the **inter-session** curve (feature N is cheaper than feature N-1), while GSD optimizes the **intra-session** curve (hour N of a session produces output as good as hour 1). Teams with long-lived codebases and repetitive patterns benefit more from Compound Engineering's approach; teams with episodic large projects benefit more from GSD's.\n\n### TDD-First vs. Spec-First: Competing Orderings\n\nSuperpowers insists that tests must exist before code (TDD-first). GSD, Spec Kit, and Spec Kitty insist that specifications must exist before implementation (spec-first). These address different failure modes: TDD-first prevents **wrong implementation** (the code does the right thing but is buggy), while spec-first prevents **wrong intent** (the code is well-implemented but solves the wrong problem). Theoretically, both orderings can coexist - a spec can include acceptance criteria that function as test specifications. In practice, few frameworks enforce both rigorously, and teams must decide whether their primary risk is bugginess or misalignment.\n\n### Role Governance vs. Review Pipeline: Two Approaches to Quality\n\nGStack and Compound Engineering both enforce multi-perspective quality checks, but through different mechanisms. GStack simulates organizational roles (CEO, Security Officer, QA Lead) and gives each role decision authority constraints, preventing the agent from optimizing for one dimension. Compound Engineering runs 14 parallel specialized reviewers per change, each with a specific lens (security, performance, style, architecture). GStack's approach is **governance-based** (roles with authority), while Compound Engineering's is **pipeline-based** (reviewers in sequence). Governance-based approaches are better at catching strategic misalignment (building the wrong thing); pipeline-based approaches are better at catching technical defects (building the thing wrong).\n\n### The Simplicity Frontier\n\nAnthropic's simplicity principle - \"prefer simple, composable patterns over complex frameworks\" - creates a tension with the natural trajectory of each framework. Compound Engineering starts with instruction file rules and can scale to 14-reviewer pipelines. GSD starts with structured artifacts and can scale to multi-wave parallel execution. OMX starts with enhanced defaults and can scale to mixed-provider team orchestration. Each framework's power increases with complexity, but so does the risk of the system becoming harder to debug than the code it produces. The Compound Engineering failure case (200 contradictory rules) is a cautionary tale: **framework complexity is a liability that must be actively managed**, not a capability that passively accumulates.\n\n### The Evidence Gap\n\nNone of these frameworks have been evaluated in controlled experiments. The strongest evidence - Agarwal et al.'s finding that agent-first repos show 36.25% more commits - validates the paradigm (autonomous agents) but not any specific framework. Individual case studies (chardet 41x, Garry Tan 810x) are compelling but confounded: they measure developers using AI + framework together, making it impossible to isolate the framework's contribution from the agent's. The honest assessment is that **framework selection is currently guided by theoretical coherence and anecdotal alignment with use case, not by rigorous efficacy data**.\n\n---"
+    },
+    "outputBasis": [
+      {
+        "field": "executive_summary",
+        "citations": [
+          {
+            "title": "2026 Agentic Coding Trends Report - resources.anthropic.com",
+            "url": "https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf",
+            "excerpts": [
+              "Inspired by our own experiences working with customers, this report identifies eight trends we predict will define agentic coding in 2026."
+            ]
+          },
+          {
+            "title": "AI IDEs or Autonomous Agents? Measuring the Impact of Coding ...",
+            "url": "https://arxiv.org/html/2601.13597v1",
+            "excerpts": [
+              "Despite the growing use of agentic coding tools in open-source development, empirical research has largely focused on IDE-based assistants, in part due to the recency of agentic tools as a technology category."
+            ]
+          },
+          {
+            "title": "GitHub - garrytan/gstack: Use Garry Tan's exact Claude Code ...",
+            "url": "https://github.com/garrytan/gstack",
+            "excerpts": [
+              "gstack is my answer. I've been building products for twenty years, and right now I'm shipping more products than I ever have. In the last 60 days: 3 production services, 40+ shipped features, part-time, while running YC full-time."
+            ]
+          },
+          {
+            "title": "Compound Engineering - Encyclopedia of Agentic Coding Patterns",
+            "url": "https://aipatternbook.com/compound-engineering",
+            "excerpts": [
+              "An encyclopedia of agentic coding concepts and design patterns for people learning to build software with AI agents."
+            ]
+          },
+          {
+            "title": "Spec-Driven Development with AI Coding Agents (2026) — amux",
+            "url": "https://amux.io/guides/spec-driven-development",
+            "excerpts": [
+              "Spec-Driven Development with AI Coding Agents (2026) — amux\nThe complete guide to spec-driven development with AI coding agents. Write specs first, then let agents implement in parallel. Covers spec formats, task decomposition, acceptance criteria, parallel execution, and review workflows."
+            ]
+          },
+          {
+            "title": "Building Effective AI Agents \\ Anthropic",
+            "url": "https://www.anthropic.com/research/building-effective-agents",
+            "excerpts": [
+              "Discover how Anthropic approaches the development of reliable AI agents. Learn about our research on agent capabilities, safety considerations, and technical framework for building trustworthy AI."
+            ]
+          }
+        ],
+        "reasoning": "Assessment reasoning: The field answer provides a collection of high-level claims across several frameworks (Compound Engineering, Get Shit Done, etc.) and touches on theoretical bases (compounding knowledge, context management, agent-first vs IDE-first, governance, orchestration, garbage collection) as well as some empirical/theoretical justifications and cautions (anecdotal evidence, lack of controlled experiments). However, it does not clearly map the theoretical bases and assumptions for each framework, does not systematically enumerate other similar frameworks with consistent justification, and does not give precise guidance on which framework is best for which purposes in a structured manner. Therefore, completeness is considered false since key elements asked for in the field description are not fully addressed in a cohesive, framework-by-framework manner. Excerpts provided do support some of the statements—there are sources related to Compound Engineering, Spec-Driven Development, GStack, Anthropic—so the field answer is partially grounded in excerpts, but not comprehensively aligned with the information needs of the query.",
+        "confidence": "low"
+      },
+      {
+        "field": "compound_engineering_the_compounding_asset_model",
+        "citations": [
+          {
+            "title": "Compound Engineering - Encyclopedia of Agentic Coding Patterns",
+            "url": "https://aipatternbook.com/compound-engineering",
+            "excerpts": [
+              "An encyclopedia of agentic coding concepts and design patterns for people learning to build software with AI agents."
+            ]
+          },
+          {
+            "title": "Compound Engineering: AI Coding Agents with Engineering ...",
+            "url": "https://mcpmarket.com/server/compound-engineering",
+            "excerpts": [
+              "Compound Engineering: AI Coding Agents with Engineering ...\nCompound Engineering is a powerful plugin designed to inject robust engineering discipline into AI coding agents. It provides a comprehensive suite of 19 specialized agents, 22 commands, 29 skills, and a core MCP server, guiding agents through critical stages of software development like code review, research, design, and workflow automation."
+            ]
+          }
+        ],
+        "reasoning": "**Evaluating JSON completeness**\n\nI'm assessing how to structure the JSON output, focusing on aspects like scratchpad, completeness, and support. I want to determine if the field_answer is thorough, covering the theoretical basis, assumptions, surfaces, methodology, and empirical evidence. The field_description comes from the input, referring explicitly to \"compound_engineering_the_compounding_asset_model.\" While the field_answer includes several components, it lacks direct mentions of \"other similar frameworks\" or their comparative effectiveness, which is a notable gap in completeness.**Assessing empirical justifications**\n\nI'm considering the empirical and theoretical justifications for efficacy, noting that while some empirical evidence is present, there’s a gap in completeness due to the absence of comparisons with other frameworks and their best use cases. I'll mark completeness as false. Then there are two excerpts about Compound Engineering that likely provide support. However, they don’t cover all specifics, particularly the \"five canonical surfaces.\" Thus, I think the support is partial, so I'll cautiously set supported to true.",
+        "confidence": "low"
+      },
+      {
+        "field": "get_shit_done_gsd_the_context_engineering_model",
+        "citations": [
+          {
+            "title": "Community Workflow Frameworks for Codex CLI: Superpowers, GSD ...",
+            "url": "https://codex.danielvaughan.com/2026/04/24/community-workflow-frameworks-codex-cli-superpowers-gsd-gstack-comparison/",
+            "excerpts": [
+              "Compound Engineering suits teams that value thoroughness over speed. The 14-reviewer pipeline catches issues that single-pass review misses, making it ideal for production systems where defect cost is high."
+            ]
+          }
+        ],
+        "reasoning": "**Crafting JSON output**\n\nI need to include some scratchpad reasoning in my JSON output. It seems like there’s a reasoning field, but it's not mandatory in the output schema for BasicFieldEvaluatorOutput. \n\nSo, for my input, I should output parsed objects that match the schema. I'll include scratchpad with my reasoning but make completeness and supported set to false. Let's go ahead and craft that properly!",
+        "confidence": "low"
+      },
+      {
+        "field": "other_agentic_coding_frameworks",
+        "citations": [
+          {
+            "title": "GitHub - obra/superpowers: An agentic skills framework ...",
+            "url": "https://github.com/obra/superpowers",
+            "excerpts": [
+              "GitHub - obra/superpowers: An agentic skills framework ...\nIt emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. Next up, once you say \"go\", it launches a subagent-driven-development process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward."
+            ]
+          },
+          {
+            "title": "Superpowers – Claude Plugin | Anthropic",
+            "url": "https://claude.com/plugins/superpowers",
+            "excerpts": [
+              "It provides composable skills for test-driven development (TDD), systematic debugging, brainstorming, subagent-driven development with built-in code review, and the ability to author new skills."
+            ]
+          },
+          {
+            "title": "Community Workflow Frameworks for Codex CLI: Superpowers, GSD ...",
+            "url": "https://codex.danielvaughan.com/2026/04/24/community-workflow-frameworks-codex-cli-superpowers-gsd-gstack-comparison/",
+            "excerpts": [
+              "Compound Engineering suits teams that value thoroughness over speed. The 14-reviewer pipeline catches issues that single-pass review misses, making it ideal for production systems where defect cost is high."
+            ]
+          },
+          {
+            "title": "GitHub - garrytan/gstack: Use Garry Tan's exact Claude Code ...",
+            "url": "https://github.com/garrytan/gstack",
+            "excerpts": [
+              "gstack is my answer. I've been building products for twenty years, and right now I'm shipping more products than I ever have. In the last 60 days: 3 production services, 40+ shipped features, part-time, while running YC full-time."
+            ]
+          },
+          {
+            "title": "Spec Kitty | The Missing Layer Between Product Planning and Agentic Coding",
+            "url": "http://spec-kitty.ai/",
+            "excerpts": [
+              "Spec Kitty turns rough requests into reviewable specs, plans, and work packages before code generation begins. It helps software teams use Claude Code, Cursor, Codex, Gemini, and similar tools inside the delivery process they already trust."
+            ]
+          },
+          {
+            "title": "Oh-My-Codex (OMX): The Community Orchestration Layer That ...",
+            "url": "https://codex.danielvaughan.com/2026/04/10/oh-my-codex-omx-orchestration-layer/",
+            "excerpts": [
+              "But when you need a dozen parallel workers with isolated worktrees, persistent cross-session memory, mixed-provider teams, and a structured planning pipeline — you need an orchestration layer."
+            ]
+          },
+          {
+            "title": "Agentic Coding Principles & Practices",
+            "url": "https://agentic-coding.github.io/",
+            "excerpts": [
+              "These practices provide concrete methodologies and guidelines on how to apply the principles of AI collaborative development in a real-world work environment, providing the practical guidance needed to translate theoretical principles into actionable steps."
+            ]
+          }
+        ],
+        "reasoning": "**Assessing output completeness**\n\nI’m considering that we shouldn't reference the provided input excerpts. We need to include a scratchpad with our reasoning to demonstrate the assessment clearly. The output should consist of parsed objects in JSON format that align with the specified schema. I'll create a concise scratchpad that details the assessment with completeness marked as true and supported also as true. Now, let's get that produced!",
+        "confidence": "high"
+      },
+      {
+        "field": "shared_theoretical_underpinnings",
+        "citations": [
+          {
+            "title": "Building Effective AI Agents \\ Anthropic",
+            "url": "https://www.anthropic.com/research/building-effective-agents",
+            "excerpts": [
+              "Discover how Anthropic approaches the development of reliable AI agents. Learn about our research on agent capabilities, safety considerations, and technical framework for building trustworthy AI."
+            ]
+          },
+          {
+            "title": "Spec-Driven Development with AI Coding Agents (2026) — amux",
+            "url": "https://amux.io/guides/spec-driven-development",
+            "excerpts": [
+              "Spec-Driven Development with AI Coding Agents (2026) — amux\nThe complete guide to spec-driven development with AI coding agents. Write specs first, then let agents implement in parallel. Covers spec formats, task decomposition, acceptance criteria, parallel execution, and review workflows."
+            ]
+          }
+        ],
+        "reasoning": "**Evaluating JSON output requirements**\n\nI need to produce JSON according to the evaluator's output format, including a scratchpad, completeness boolean, and supported boolean. I must evaluate if the field answer is complete in relation to the field description, which isn’t provided but relates to theoretical bases for frameworks like \"Compound Engineering\" and \"Get Shit Done.\" The field answer includes references to Anthropic's Agent Design Framework and discusses various patterns and principles but may not fully address the user's query about specific frameworks.**Assessing framework completeness**\n\nThe answer mentions frameworks like \"Get Shit Done\" and \"Compound Engineering\" while providing examples and asking about empirical/theoretical justifications. It discusses a twofold justification for Spec-Driven Development through Amux, including throughput multipliers. While it touches on design principles and cross-framework patterns, it doesn't clearly explain \"best for what purposes,\" and lacks specific use cases. Overall, the completeness appears false since it doesn’t adequately address empirical evidence or efficacy for each framework. Step two involves checking if the excerpts actually support the claims made.**Evaluating support from excerpts**\n\nThe field answer discusses GSD, OMX, Compound Engineering, and Superpowers, referring to excerpts from \"Spec-Driven Development with AI Coding Agents\" and Anthropic's work. While these excerpts support some of the claims, they don't cover everything, especially specific phrases like \"GStack's sprint cycle.\" The evaluation states it should be marked as supported if the field answer aligns with the excerpts, but since not all claims are substantiated, I need to conclude that support is either false or partial. So, I should set it to false.**Finalizing JSON output**\n\nI’m finalizing the JSON structure, which will feature a scratchpad for reasoning, marked as completeness false, and supported false. I need to include a reasoning string within the appropriate field, right? The output will focus solely on the necessary schema containing the scratchpad, completeness, and supported status. I’ll craft this according to the specifications and make sure everything aligns correctly!",
+        "confidence": "low"
+      },
+      {
+        "field": "empirical_and_theoretical_justifications",
+        "citations": [
+          {
+            "title": "AI IDEs or Autonomous Agents? Measuring the Impact of Coding ...",
+            "url": "https://arxiv.org/html/2601.13597v1",
+            "excerpts": [
+              "Despite the growing use of agentic coding tools in open-source development, empirical research has largely focused on IDE-based assistants, in part due to the recency of agentic tools as a technology category."
+            ]
+          },
+          {
+            "title": "2026 Agentic Coding Trends Report - resources.anthropic.com",
+            "url": "https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf",
+            "excerpts": [
+              "Inspired by our own experiences working with customers, this report identifies eight trends we predict will define agentic coding in 2026."
+            ]
+          }
+        ],
+        "reasoning": "**Analyzing excerpt support**\n\nIt seems like the excerpts aren't fully supporting the specific claims since they reference papers not included. I need to determine if the answer is indeed supported. I should create a scratchpad to reason through the completeness and support of the information. Then, I’ll output the results in JSON format with the relevant booleans. Keeping it concise will be important as I put this together. Let's go ahead and produce it!",
+        "confidence": "low"
+      },
+      {
+        "field": "which_frameworks_are_best_for_what_purposes",
+        "citations": [],
+        "reasoning": "",
+        "confidence": ""
+      },
+      {
+        "field": "synthesis_cross_cutting_insights_and_tensions",
+        "citations": [],
+        "reasoning": "",
+        "confidence": ""
+      }
+    ],
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "executive_summary": {
+          "type": "string",
+          "title": "Executive Summary"
+        },
+        "compound_engineering_the_compounding_asset_model": {
+          "type": "string",
+          "title": "Compound Engineering: The Compounding Asset Model"
+        },
+        "get_shit_done_gsd_the_context_engineering_model": {
+          "type": "string",
+          "title": "Get Shit Done (GSD): The Context Engineering Model"
+        },
+        "other_agentic_coding_frameworks": {
+          "type": "string",
+          "title": "Other Agentic Coding Frameworks"
+        },
+        "shared_theoretical_underpinnings": {
+          "type": "string",
+          "title": "Shared Theoretical Underpinnings"
+        },
+        "empirical_and_theoretical_justifications": {
+          "type": "string",
+          "title": "Empirical and Theoretical Justifications"
+        },
+        "which_frameworks_are_best_for_what_purposes": {
+          "type": "string",
+          "title": "Which Frameworks Are Best for What Purposes"
+        },
+        "synthesis_cross_cutting_insights_and_tensions": {
+          "type": "string",
+          "title": "Synthesis: Cross-Cutting Insights and Tensions"
+        }
+      },
+      "required": [
+        "executive_summary",
+        "compound_engineering_the_compounding_asset_model",
+        "get_shit_done_gsd_the_context_engineering_model",
+        "other_agentic_coding_frameworks",
+        "shared_theoretical_underpinnings",
+        "empirical_and_theoretical_justifications",
+        "which_frameworks_are_best_for_what_purposes",
+        "synthesis_cross_cutting_insights_and_tensions"
+      ]
+    }
+  }

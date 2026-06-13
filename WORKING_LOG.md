@@ -10,6 +10,68 @@ Chronological record of sessions, decisions made, and current state. Not a mirro
 
 ---
 
+## 2026-06-12 — Imported Research Synthesis Pass (Sections 2 and 3 Refinement)
+
+**Sources synthesized:**
+- `imported_research/agentic_coding_frameworks.json` → 2.1, 2.2, 2.3, 2.4, 2.5
+- `imported_research/agentic_best_practices1.json` + `agentic_best_practices2.json` → 2.4, 2.5, 3.4
+
+**Key additions and corrections:**
+
+*Section 2:*
+- CE now includes the four assumptions the framework is built on, and the five codification surfaces (instruction files, skills, hooks, subagents, tests)
+- CE garbage collection failure case added as empirical grounding: 200 contradictory rules + 40 stale skills = negative returns — this is the strongest evidence against naive codification
+- GSD expanded from 4 phases to 6 (Initialize, Discuss, Plan, Execute, Verify, Ship); state files named (`PROJECT.md`, `REQUIREMENTS.md`, `ROADMAP.md`, `STATE.md`, `CONTEXT.md`)
+- Three theoretical foundations for GSD added: meta-prompting, context engineering, spec-driven development
+- PEVC cost data added: 850K tokens / 900s vs 100K tokens / 165s baseline (5-8x overhead) — honest cost alongside the benefit
+- Agent-First empirical data added to 2-1: +36.25% commits / +76.59% lines added (Agarwal et al., CMU 2025), with the quality caveat (+18% warnings, +39% complexity)
+- Evidence gap explicitly noted: no controlled experiments compare frameworks; all evidence is case-study or self-reported
+- Framework comparison table added to 2-4 (Superpowers, GStack, Spec Kit, OMX, etc.)
+- GSD-as-strategic / CE-as-architectural framing added to 2-5 (the clearest integration framing from the research)
+
+*Section 3:*
+- Garbage collection → knowledge base connection added to 3-4: codification without pruning = compounding liability
+- The CE failure case provides the clearest empirical argument for active KB maintenance
+
+**Decision:** The imported_research files are now synthesized. Not marking them as `status: synthesized` in their frontmatter since they are JSON (not frontmatter-tagged), but the content has been incorporated.
+
+---
+
+## 2026-06-12 — Sections 2 and 3 Presentation Artifacts Created
+
+**What was done:**
+- Created presentation files for Section 2: `2-1-framework-philosophy.md` through `2-6-demo.md`
+- Created presentation files for Section 3: `3-1-knowledge-base-concept.md` through `3-5-demo.md`
+- Fleshed out OUTLINE.md Section 3 from stubs to full content (matching the level of Sections 1 and 2)
+- Marked `knowledge-base-strategies.md` and `tier3-knowledge-base-strategies.md` as `status: synthesized`
+
+**Sources synthesized into Section 3:**
+- `raw_research_lookups/knowledge-base-strategies.md` → 3.1, 3.2, 3.3, 3.4, 3.5
+- `raw_research_lookups/tier3-knowledge-base-strategies.md` → 3.1, 3.2 (three-layer model, MCP as T3 pattern)
+- `questions_and_subjects/knowledge-base.md` → used as question guide for coverage check
+
+**Thin areas flagged (in each presentation file under "Thin Areas"):**
+
+*Section 2 gaps:*
+- GSD's `/gsd:quick` mode is mentioned but not defined
+- No concrete example of `.planning/STATE.md` content
+- GSD's discuss phase "ambiguity map" described but no worked example
+- CE `docs/solutions/` at maturity (6 months, real team) — no concrete example
+- CE adoption data (36 skills, 51 agents) unverified as actual production use vs. aspirational
+- Combined GSD+CE worked example not yet written
+
+*Section 3 gaps:*
+- LLM-powered lint: what does the actual lint prompt/script look like?
+- Typed edges in flat Markdown (vs. graph DBs): not specified
+- Confidence scoring format: no concrete example of what a 0.6 vs. 0.9 confidence claim looks like
+- KNOWLEDGE_INDEX.md: described but no example exists
+- Team-scale KB examples (20+ people, 2+ years) absent from research
+- Ingestion for dynamic/frequently-updated sources not covered
+
+**No blockers. All files clean.**
+
+---
+
 ## 2026-06-12 — Plugin Section Added to 1.4
 
 **Change:** Expanded OUTLINE.md section 1.4 with plugin-as-bundle content.
